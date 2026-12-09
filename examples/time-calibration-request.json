@@ -1,0 +1,29 @@
+{
+  "review_id": "tc-afternoon-1330",
+  "scope": "market-street",
+  "at": 1300,
+  "connection_at": "13:40",
+  "party_size": 4,
+  "sheets": [
+    {
+      "sheet": "bamboo-new",
+      "stall": "bamboo-weave",
+      "label": "午后竹编摊新签到表（分钟）",
+      "unit": "minute",
+      "schema": 2,
+      "rows": [
+        {"session": "13:30", "time": 810, "delay": 0, "duration": 10}
+      ]
+    },
+    {
+      "sheet": "basket-old",
+      "stall": "basket-weaving",
+      "label": "织篮摊旧签到表（秒）",
+      "unit": "second",
+      "schema": 1,
+      "rows": [
+        {"session": "13:30", "time": 48600, "delay": 1200, "duration": 600}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "action": "calibrate-signin-sheets",
+    "data": {
+      "review_id": "tc-afternoon-1330",
+      "scope": "market-street",
+      "at": 1300,
+      "connection_at": "13:40",
+      "party_size": 4,
+      "sheets": [
+        {
+          "sheet": "bamboo-new",
+          "stall": "bamboo-weave",
+          "label": "午后竹编摊新签到表（分钟）",
+          "unit": "minute",
+          "schema": 2,
+          "rows": [
+            {"session": "13:30", "time": 810, "delay": 0, "duration": 10, "label": "十三点半那场"}
+          ]
+        },
+        {
+          "sheet": "basket-old",
+          "stall": "basket-weaving",
+          "label": "织篮摊旧签到表（秒）",
+          "unit": "second",
+          "schema": 1,
+          "rows": [
+            {"session": "13:30", "time": 48600, "delay": 1200, "duration": 600, "label": "十三点半那场"}
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "review_id": "tc-afternoon-1330",
+      "status": "calibrated",
+      "calibrated": true,
+      "mixed_sheets": true,
+      "sheet_count": 2,
+      "anchor_count": 1,
+      "selected": "bamboo-weave",
+      "destination": "bamboo-weave",
+      "adopted_sheet": "bamboo-new",
+      "decision": "unique_continuation",
+      "destination_count": 1,
+      "reused": false
+    }
+  },
+  {
+    "action": "calibrate-signin-sheets",
+    "data": {
+      "review_id": "tc-afternoon-1330",
+      "scope": "market-street",
+      "at": 1300,
+      "connection_at": "13:40",
+      "party_size": 4,
+      "sheets": [
+        {
+          "sheet": "bamboo-new",
+          "stall": "bamboo-weave",
+          "unit": "minute",
+          "schema": 2,
+          "rows": [
+            {"session": "13:30", "time": 810, "delay": 0, "duration": 10}
+          ]
+        },
+        {
+          "sheet": "basket-old",
+          "stall": "basket-weaving",
+          "unit": "second",
+          "schema": 1,
+          "rows": [
+            {"session": "13:30", "time": 48600, "delay": 1200, "duration": 600}
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "reused": true,
+      "selected": "bamboo-weave",
+      "adopted_sheet": "bamboo-new"
+    }
+  },
+  {
+    "action": "time-calibration-review",
+    "data": {
+      "review_id": "tc-afternoon-1330",
+      "scope": "market-street",
+      "at": 1300,
+      "connection_at": "13:40",
+      "party_size": 4,
+      "sheets": [
+        {"sheet": "bamboo-new", "stall": "bamboo-weave", "unit": "minute", "schema": 2, "rows": [
+          {"session": "13:30", "time": 810, "delay": 0, "duration": 10}]},
+        {"sheet": "basket-old", "stall": "basket-weaving", "unit": "second", "schema": 1, "rows": [
+          {"session": "13:30", "time": 48600, "delay": 1200, "duration": 600}]}
+      ]
+    },
+    "expect": {
+      "reused": true,
+      "adopted_sheet": "bamboo-new"
+    }
+  },
+  {
+    "action": "read-time-calibration",
+    "data": {"review_id": "tc-afternoon-1330"},
+    "expect": {
+      "review_id": "tc-afternoon-1330",
+      "selected": "bamboo-weave",
+      "adopted_sheet": "bamboo-new",
+      "calibrated": true
+    }
+  },
+  {
+    "action": "calibrate-signin-sheets",
+    "data": {
+      "review_id": "tc-equivalent-minute",
+      "scope": "market-street",
+      "connection_at": 49200,
+      "sheets": [
+        {"sheet": "bamboo-minute", "stall": "bamboo-weave", "unit": "minute", "rows": [
+          {"session": "13:30", "time": 810, "delay": 0, "duration": 10}]}
+      ]
+    },
+    "expect": {
+      "selected": "bamboo-weave",
+      "adopted_sheet": "bamboo-minute",
+      "destination_count": 1,
+      "reused": false
+    }
+  },
+  {
+    "action": "calibrate-signin-sheets",
+    "data": {
+      "review_id": "tc-equivalent-second",
+      "scope": "market-street",
+      "connection_at": 49200,
+      "sheets": [
+        {"sheet": "bamboo-second", "stall": "bamboo-weave", "unit": "second", "rows": [
+          {"session": "13:30", "time": 48600, "delay": 0, "duration": 600}]}
+      ]
+    },
+    "expect": {
+      "selected": "bamboo-weave",
+      "adopted_sheet": "bamboo-second",
+      "destination_count": 1,
+      "reused": false
+    }
+  },
+  {
+    "action": "calibrate-signin-sheets",
+    "data": {
+      "review_id": "tc-afternoon-1330",
+      "scope": "market-street",
+      "connection_at": 49200,
+      "sheets": [
+        {"sheet": "bamboo-new", "stall": "bamboo-weave", "unit": "minute", "rows": [
+          {"session": "13:30", "time": 810, "delay": 5, "duration": 10}]}
+      ]
+    },
+    "error": 409
+  },
+  {
+    "action": "read-time-calibration",
+    "data": {"review_id": "tc-missing-number"},
+    "error": 404
+  },
+  {
+    "action": "list-time-calibrations",
+    "data": {"limit": 10},
+    "expect": {"count": 3}
+  }
+]

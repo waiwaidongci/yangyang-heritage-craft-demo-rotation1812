@@ -1,0 +1,67 @@
+### 校时复核：十三点半双表（分钟新表 + 秒旧表）
+POST http://127.0.0.1:19815/v1/actions/calibrate-signin-sheets
+Content-Type: application/json
+Idempotency-Key: tc-afternoon-1330
+
+{
+  "review_id": "tc-afternoon-1330",
+  "scope": "market-street",
+  "at": 1300,
+  "connection_at": "13:40",
+  "party_size": 4,
+  "sheets": [
+    {
+      "sheet": "bamboo-new",
+      "stall": "bamboo-weave",
+      "label": "午后竹编摊新签到表（分钟）",
+      "unit": "minute",
+      "schema": 2,
+      "rows": [
+        {"session": "13:30", "time": 810, "delay": 0, "duration": 10}
+      ]
+    },
+    {
+      "sheet": "basket-old",
+      "stall": "basket-weaving",
+      "label": "织篮摊旧签到表（秒）",
+      "unit": "second",
+      "schema": 1,
+      "rows": [
+        {"session": "13:30", "time": 48600, "delay": 1200, "duration": 600}
+      ]
+    }
+  ]
+}
+
+### 重试同一复核（不带 Idempotency-Key 也会按 review_id 回放，reused=true）
+POST http://127.0.0.1:19815/v1/actions/time-calibration-review
+Content-Type: application/json
+
+{
+  "review_id": "tc-afternoon-1330",
+  "scope": "market-street",
+  "at": 1300,
+  "connection_at": "13:40",
+  "party_size": 4,
+  "sheets": [
+    {"sheet": "bamboo-new", "stall": "bamboo-weave", "unit": "minute", "schema": 2,
+     "rows": [{"session": "13:30", "time": 810, "delay": 0, "duration": 10}]},
+    {"sheet": "basket-old", "stall": "basket-weaving", "unit": "second", "schema": 1,
+     "rows": [{"session": "13:30", "time": 48600, "delay": 1200, "duration": 600}]}
+  ]
+}
+
+### 按原编号回读复核
+POST http://127.0.0.1:19815/v1/actions/read-time-calibration
+Content-Type: application/json
+
+{"review_id": "tc-afternoon-1330"}
+
+### 列出最近复核
+POST http://127.0.0.1:19815/v1/actions/list-time-calibrations
+Content-Type: application/json
+
+{"limit": 25}
+
+### 动作发现（包含全部校时别名）
+GET http://127.0.0.1:19815/v1/actions
